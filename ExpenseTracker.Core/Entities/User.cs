@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ExpenseTracker.Core.Entities
+{
+    public class User : BaseEntity
+    {
+        public string Name { get; set; } = default!;
+        public string Email { get; set; } = default!;
+        public string PasswordHash { get; set; } = default!;
+
+        public ICollection<Category> Categories { get; set; } = new List<Category>();
+        public ICollection<Expense> Expenses { get; set; } = new List<Expense>();
+    }
+}
